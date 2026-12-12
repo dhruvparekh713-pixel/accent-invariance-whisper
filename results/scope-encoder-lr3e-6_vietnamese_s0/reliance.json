@@ -1,0 +1,37 @@
+{
+  "run": "/runs/scope-encoder-lr3e-6_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.47623203453383256,
+      "acc": 0.881126852304185
+    },
+    "shuffled": {
+      "ce": 5.377870312150149,
+      "acc": 0.23286109754111708
+    },
+    "silence": {
+      "ce": 4.977437883882409,
+      "acc": 0.24865657059110893
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4903966298050844,
+      "acc": 0.8758679085520745
+    },
+    "shuffled": {
+      "ce": 5.430230273602879,
+      "acc": 0.24047417442845045
+    },
+    "silence": {
+      "ce": 5.033634598592295,
+      "acc": 0.255376799322608
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.901638277616317,
+    "test_sentences": 4.939833643797795
+  },
+  "memorization": -0.0067202287314990505
+}

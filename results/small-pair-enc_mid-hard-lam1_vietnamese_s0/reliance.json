@@ -1,0 +1,37 @@
+{
+  "run": "/runs/small-pair-enc_mid-hard-lam1_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.1542278377382011,
+      "acc": 0.9726428920371275
+    },
+    "shuffled": {
+      "ce": 5.01267628932966,
+      "acc": 0.2784562774792379
+    },
+    "silence": {
+      "ce": 4.289763932196252,
+      "acc": 0.30190522716170004
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4117918642772445,
+      "acc": 0.9048264182895851
+    },
+    "shuffled": {
+      "ce": 5.537128042145163,
+      "acc": 0.24403048264182897
+    },
+    "silence": {
+      "ce": 4.783242588543872,
+      "acc": 0.27806943268416595
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.8584484515914586,
+    "test_sentences": 5.1253361778679185
+  },
+  "memorization": 0.02383579447753409
+}

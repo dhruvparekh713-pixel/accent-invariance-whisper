@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cross_mandarin_s0",
+  "test_accent": "mandarin",
+  "train_sentences": {
+    "real": {
+      "ce": 0.22021185715865166,
+      "acc": 0.9561643835616438
+    },
+    "shuffled": {
+      "ce": 5.167035015392073,
+      "acc": 0.25914585012087027
+    },
+    "silence": {
+      "ce": 4.492197179064263,
+      "acc": 0.2876712328767123
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.470128238632405,
+      "acc": 0.8862527343092714
+    },
+    "shuffled": {
+      "ce": 5.581025582059513,
+      "acc": 0.22749453138145717
+    },
+    "silence": {
+      "ce": 4.892916729930433,
+      "acc": 0.27427225307083963
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.946823158233421,
+    "test_sentences": 5.110897343427108
+  },
+  "memorization": 0.01339897980587268
+}

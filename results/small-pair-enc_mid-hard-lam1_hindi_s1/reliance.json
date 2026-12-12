@@ -1,0 +1,37 @@
+{
+  "run": "/runs/small-pair-enc_mid-hard-lam1_hindi_s1",
+  "test_accent": "hindi",
+  "train_sentences": {
+    "real": {
+      "ce": 0.11035560757057146,
+      "acc": 0.9784231018818949
+    },
+    "shuffled": {
+      "ce": 4.939452748728757,
+      "acc": 0.29412719013627514
+    },
+    "silence": {
+      "ce": 4.21951466237934,
+      "acc": 0.3199221284879948
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5261070462889078,
+      "acc": 0.8856690419635788
+    },
+    "shuffled": {
+      "ce": 5.604669000983521,
+      "acc": 0.25716547901821063
+    },
+    "silence": {
+      "ce": 4.968155015959026,
+      "acc": 0.27790973871733965
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.829097141158186,
+    "test_sentences": 5.078561954694614
+  },
+  "memorization": 0.042012389770655134
+}

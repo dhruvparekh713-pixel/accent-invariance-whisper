@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-hard-lam1_arabic_s0",
+  "test_accent": "arabic",
+  "train_sentences": {
+    "real": {
+      "ce": 0.18905185980337455,
+      "acc": 0.9584819980538437
+    },
+    "shuffled": {
+      "ce": 5.132255027095412,
+      "acc": 0.264028543626338
+    },
+    "silence": {
+      "ce": 4.406210296462582,
+      "acc": 0.29759974051248783
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5515421764477161,
+      "acc": 0.8668825634907108
+    },
+    "shuffled": {
+      "ce": 5.576465118392599,
+      "acc": 0.24782682802113518
+    },
+    "silence": {
+      "ce": 4.830095394193689,
+      "acc": 0.27850690301687403
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.943203167292038,
+    "test_sentences": 5.024922941944882
+  },
+  "memorization": 0.0190928374956138
+}

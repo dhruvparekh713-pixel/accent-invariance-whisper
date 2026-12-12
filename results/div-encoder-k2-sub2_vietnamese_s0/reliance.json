@@ -1,0 +1,37 @@
+{
+  "run": "/runs/div-encoder-k2-sub2_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.4851885759719826,
+      "acc": 0.8814525321608858
+    },
+    "shuffled": {
+      "ce": 5.384490395306648,
+      "acc": 0.23481517668132226
+    },
+    "silence": {
+      "ce": 4.9633366855459204,
+      "acc": 0.25028496987461324
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5047491191505478,
+      "acc": 0.8728196443691787
+    },
+    "shuffled": {
+      "ce": 5.430086249239257,
+      "acc": 0.2455546147332769
+    },
+    "silence": {
+      "ce": 5.018447501289955,
+      "acc": 0.25436071126164267
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.899301819334665,
+    "test_sentences": 4.925337130088709
+  },
+  "memorization": -0.00407574138702943
+}

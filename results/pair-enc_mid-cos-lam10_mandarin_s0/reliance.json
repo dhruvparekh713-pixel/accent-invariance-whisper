@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cos-lam10_mandarin_s0",
+  "test_accent": "mandarin",
+  "train_sentences": {
+    "real": {
+      "ce": 0.22689208861419408,
+      "acc": 0.9542304593070104
+    },
+    "shuffled": {
+      "ce": 5.150668681695709,
+      "acc": 0.26301369863013696
+    },
+    "silence": {
+      "ce": 4.484779494390864,
+      "acc": 0.287187751813054
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.47835366051545675,
+      "acc": 0.8842335520780751
+    },
+    "shuffled": {
+      "ce": 5.567161389318316,
+      "acc": 0.2359077906781087
+    },
+    "silence": {
+      "ce": 4.886856903276438,
+      "acc": 0.2730943967693084
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.923776593081515,
+    "test_sentences": 5.088807728802859
+  },
+  "memorization": 0.014093355043745592
+}

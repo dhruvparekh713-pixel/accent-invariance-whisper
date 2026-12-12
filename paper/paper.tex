@@ -1,0 +1,171 @@
+% Draft. Compiles with pdflatex + bibtex (e.g. on Overleaf). For submission, move the body
+% into the target venue's template (e.g. the Interspeech or ICASSP author kit).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\tabcolsep}{3.5pt}
+
+\title{Removing Accent Information Hurts:\\ Accent Invariance and Fairness in Fine-Tuned Whisper}
+\author{[Author names] \\ Carnegie Mellon University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A common route to fairer speech recognition across accents is to make the acoustic representation \emph{accent-invariant}, using adversarial training against accent labels or consistency losses between speakers reading the same text. We test this premise on Whisper fine-tuned on L2-ARCTIC, using leave-one-accent-out evaluation with speaker- and sentence-disjoint splits, paired per-speaker statistics, and linear probes that measure how much accent information each method actually removes. Over 3 seeds, 5 held-out accents and 2 model sizes, every method that removed accent information made recognition \emph{worse} than plain fine-tuning: in all 45 such runs, word error rate (WER) rose on both the held-out accent and unseen speakers. The damage grows with the amount removed (Spearman $\rho=-0.84$ over 78 runs). A pair-consistency loss proposed for this setting was inert, because it can be satisfied by sentence content alone and never touches accent, which the probe reveals directly. Where invariance narrowed the accent gap, it did so by making the best-served accents worse (levelling down). Telling the model the speaker's accent as a text prompt had no effect either. What did help was exposure: fine-tuning on accented speech, preferably only the encoder (which keeps the accent gains while halving the cost to native and spontaneous speech), and, for the worst-served accent, training speakers of that accent.
+\end{abstract}
+
+\section{Introduction}
+Speech recognizers perform unevenly across speaker groups~\cite{koenecke2020racial}, and non-native accents are a persistent source of error. A natural intuition is that accent is a nuisance variable: the words are the same whoever speaks them, so a fair model should ignore the accent. This intuition motivates domain-adversarial training against accent labels~\cite{sun2018dat,hu2021redat,ganin2016dann} and, more recently, consistency objectives that pull together representations of different speakers reading the same sentence.
+
+We set out to test a version of the second idea, pair-level consistency between speakers of different accents, against group-level methods (Group-DRO~\cite{sagawa2020dro} and adversarial training) on Whisper~\cite{radford2023whisper}. The answer turned out to be more basic than the comparison we planned. In our setting, \emph{removing accent information from Whisper's encoder hurts recognition}, consistently and in proportion to how much is removed. Our contributions:
+\begin{itemize}\setlength\itemsep{0pt}
+\item A controlled comparison of six training objectives under leave-one-accent-out evaluation, with linear probes that measure what each objective actually does to the representation. Every objective that reduced accent information raised WER (45 of 45 runs), across 3 seeds, 5 held-out accents and 2 model sizes.
+\item A diagnosis of why a pair-consistency loss had no effect: it is solvable from sentence content, so it never applies pressure to accent. Making it accent-hard does apply that pressure, and then it hurts.
+\item Evidence that invariance can shrink the accent gap only by \emph{levelling down}, and that supplying accent identity as a text prompt adds nothing.
+\item Practical guidance from what does help: encoder-only fine-tuning, a gentler learning rate, and same-accent training speakers for the worst-served accent.
+\end{itemize}
+
+\section{Related work}
+\textbf{Accent-invariant ASR.} Domain-adversarial training~\cite{ganin2016dann} has been used to make acoustic features invariant to accent, with reported gains on unseen accents for hybrid and end-to-end systems~\cite{sun2018dat,hu2021redat}. Those studies train from scratch or on large in-house data. We study fine-tuning a large pretrained model, where accent information is already present in the representation.
+\textbf{Accent in learned representations.} Accent is decodable from self-supervised speech representations~\cite{yang2023accentid}. Concurrent work finds that ablating an accent subspace of a fine-tuned wav2vec~2.0 model after training worsens both WER and disparity~\cite{parekh2026aces}. Our results agree in direction. We test training-time invariance objectives that have been proposed as fairness interventions, quantify a dose-response relationship, and identify what to do instead.
+\textbf{Conditioning on accent or location.} Predicting geolocation as an auxiliary task and feeding it back into intermediate encoder layers improves dialect robustness in language identification~\cite{wang2025geolid}. We test the simplest form of conditioning, an accent text prompt to the decoder, and find no effect (Sec.~\ref{sec:prompts}).
+\textbf{Group robustness.} Group-DRO~\cite{sagawa2020dro} minimizes the worst group's loss. In vision, fairness interventions often reduce disparity by lowering performance on the best-off group~\cite{zietlow2022leveling}. We observe the same pattern for accent invariance.
+
+\section{Setup}
+\textbf{Data.} L2-ARCTIC~\cite{zhao2018l2arctic} has 24 speakers (4 each with L1 Arabic, Mandarin, Hindi, Korean, Spanish and Vietnamese) reading the same 1,132 prompts; 26,867 utterances in total. We use the prompt text as reference and keep each speaker's own transcript where it differs (these utterances are excluded from pairs).
+
+\textbf{Splits.} Each \emph{fold} holds out one accent entirely. Of the five training accents, one speaker each is held out as an unseen speaker. Sentences are split 905/57/170 into train/dev/test, so no test sentence is seen in training. A seed re-draws the held-out speakers, the sentence split and the batch order. The main folds are Hindi, Spanish and Vietnamese (Korean was used for tuning); Arabic and Mandarin are added in Sec.~\ref{sec:robust}. We also evaluate on the L2-ARCTIC spontaneous ``suitcase'' recordings (unscripted L2 speech) and a fixed 500-utterance subset of LibriSpeech test-clean~\cite{panayotov2015librispeech} (native English).
+
+\textbf{Model and training.} Whisper-base (74M parameters) and Whisper-small (244M), fine-tuned for one epoch with AdamW (lr $10^{-5}$), bf16, batches of 8 cross-accent pairs (16 utterances, two speakers of different accents reading the same sentence). Every method sees identical batches. Longer training overfit: dev WER rose every epoch over 3 epochs, as the model memorized the repeated training prompts.
+
+\textbf{Methods.} \emph{ERM}: cross-entropy only. \emph{Group-DRO}~\cite{sagawa2020dro} over accent groups (step size 0.1). \emph{Adversarial}: an accent classifier with gradient reversal~\cite{ganin2016dann} on the mean-pooled final encoder layer (weight 0.1). \emph{Pair losses} on the mean-pooled middle encoder layer (or, for the decoder variant, the cross-attention outputs):
+(i) InfoNCE~\cite{oord2018cpc} that treats the partner utterance as positive and other sentences in the batch as negatives (the original proposal, $\lambda=0.1$);
+(ii) cosine distance between partners ($\lambda=10$);
+(iii) \emph{accent-hard} InfoNCE, whose negatives are other sentences \emph{of the same accent}, so the representation must not use accent to find the partner ($\lambda=1$).
+
+\textbf{Metrics.} WER after Whisper's English text normalizer, on the held-out accent, on unseen speakers (held-out accent plus the unseen speakers of training accents), and the worst group, best group and gap over unseen speakers grouped by accent. Comparisons against ERM are paired by speaker, with 95\% bootstrap intervals over speakers and two-sided sign tests. A 4-fold logistic-regression \emph{accent probe}~\cite{alain2016probes} on each encoder layer, trained and tested on disjoint speakers (chance 16.7\%), measures how much accent information a method leaves in the layer it targets.
+
+\section{Results}
+\label{sec:robust}
+
+\begin{table}[t]
+\centering
+\caption{Whisper-base, 3 seeds $\times$ 3 folds. WER \% (mean over seeds), accent-probe accuracy at the layer the method targets, and held-out-accent WER change vs.\ ERM (paired, seeds pooled; 95\% CI; held-out speakers better/worse, $n{=}12$).}
+\label{tab:main}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Held-out & Worst & Probe & $\Delta$ vs ERM \\
+\midrule
+Zero-shot & 20.59 & 34.41 & -- & -- \\
+ERM & 18.98 & 28.47 & 66 & -- \\
+Group-DRO & \textbf{18.68} & \textbf{27.28} & 64 & $-0.31$ [$-0.78$, $+0.07$] 7/4 \\
+Pair InfoNCE, enc. & 18.77 & 28.16 & 66 & $-0.22$ [$-0.73$, $+0.08$] 6/5 \\
+Pair InfoNCE, dec. & 18.88 & 28.10 & 66 & $-0.11$ [$-0.73$, $+0.34$] 5/6 \\
+\midrule
+Adversarial$^\dagger$ & 20.51 & 29.23 & 47 & $+1.53$ [$+1.20$, $+1.89$] 0/12 \\
+Pair cosine & 20.68 & 29.05 & 52 & $+1.70$ [$+1.06$, $+2.45$] 0/12 \\
+Pair accent-hard & 23.41 & 33.25 & 41 & $+4.44$ [$+3.64$, $+5.28$] 0/12 \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize{$^\dagger$Probe at the final encoder layer, where the adversary acts (ERM: 68).}
+\end{table}
+
+\subsection{Removing accent information raises WER}
+Table~\ref{tab:main} shows the main comparison. Fine-tuning on five accents (ERM) lowers WER on the sixth by 1.6 points relative to zero-shot. The three objectives that reduce accent information (adversarial, cosine and accent-hard) are all worse than ERM, on every fold and seed (9 of 9 cells each), for every one of the 12 held-out-accent speakers. The accent-hard loss made all 45 unseen speakers worse ($+4.20$ points, $p<0.001$).
+
+The result holds on the two additional folds (Arabic, Mandarin; seed 0). Over all five folds, the adversarial loss is $+1.42$ [$+0.93$, $+1.94$] worse than ERM, with 19 of 20 held-out speakers worse. The cosine and accent-hard losses are $+1.45$ [$+0.89$, $+2.00$] (18 of 20 worse) and $+3.95$ [$+3.29$, $+4.63$] (20 of 20 worse).
+
+It also holds at a larger scale (Table~\ref{tab:small}). On Whisper-small, all three invariance objectives are worse than ERM on the held-out accent, by $+1.20$ to $+1.99$ points, and on unseen speakers. With a second seed, the accent-hard loss is $+2.23$ [$+1.44$, $+3.02$] points worse on the held-out accent, worse in all 6 fold$\times$seed cells, and worse for 37 of 38 unseen speakers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_probe_vs_wer.pdf}
+\caption{Each point is one run compared with ERM of the same fold, seed and model. x: change in accent-probe accuracy at the layer the method targets. y: change in WER on unseen speakers. Circles are Whisper-base, triangles Whisper-small. Spearman $\rho=-0.84$ ($p<0.001$, 78 runs).}
+\label{fig:dose}
+\end{figure}
+
+\subsection{Dose-response}
+Figure~\ref{fig:dose} plots each run's change in accent information against its change in WER. The runs separate into two clusters:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Removal runs}: all 45 runs that lowered probe accuracy by more than 10 points were worse than ERM on both measures, by at least 0.4 points.
+\item \emph{Non-removal runs}: the 33 runs that changed it by less than 4 points averaged $-0.05$ points.
+\end{itemize}
+Across all runs, the more accent information removed, the larger the WER increase ($\rho=-0.84$; for Whisper-small alone, $\rho=-0.60$, $p=0.04$, 12 runs). Some accent information appears to be used for recognizing accented speech, not merely tolerated.
+
+\subsection{Why the original pair loss did nothing}
+The original pair loss (InfoNCE with other sentences as negatives) left the accent probe unchanged (66\% vs.\ 66\% for ERM) and WER unchanged. Over 3 seeds and 5 folds, its confidence intervals include zero, whether applied in the encoder or the decoder. The reason is that its negatives differ from the positive in \emph{content}, so the loss is solved by encoding which sentence was spoken, and it applies no pressure on accent. Restricting negatives to the same accent (accent-hard) removes that shortcut. That version does remove accent information, and it is the most harmful method in Table~\ref{tab:main}. Without the probe, the original null result would have been uninterpretable.
+
+\begin{table}[t]
+\centering
+\caption{Whisper-small, seed 0, 3 folds (WER \%). Best/worst are accent groups over unseen speakers. Held-out $\Delta$ is paired vs.\ ERM (95\% CI).}
+\label{tab:small}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Method & Held-out & Best & Worst & Gap & Held-out $\Delta$ \\
+\midrule
+Zero-shot & 14.83 & -- & 26.50 & 19.43 & $+0.82$ [$+0.18$, $+1.63$] \\
+ERM & \textbf{14.02} & \textbf{6.02} & \textbf{22.36} & 16.34 & -- \\
+Adversarial & 15.28 & 8.48 & 24.18 & 15.70 & $+1.26$ [$+0.66$, $+1.95$] \\
+Pair cosine & 15.21 & 7.19 & 22.56 & 15.37 & $+1.20$ [$+0.51$, $+1.90$] \\
+Pair accent-hard & 16.00 & 9.11 & 23.64 & \textbf{14.53} & $+1.99$ [$+1.24$, $+2.90$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A smaller gap is not a fairer model}
+On Whisper-small, the invariance objectives do narrow the accent gap: the accent-hard loss gives the smallest gap (14.5 vs.\ 16.3). But it does so by raising the best group's WER from 6.0 to 9.1, and the worst group also gets worse (22.4 to 23.6). This is levelling down~\cite{zietlow2022leveling}, and it shows why fairness results for ASR should report the best and worst groups, not only the gap.
+
+Group-DRO is the only method that improves fairness without this cost. Over 3 seeds, average WER is unchanged, while the worst group ($-1.2$ points) and the gap ($-1.8$) improve in 8 of 9 fold$\times$seed cells.
+
+\subsection{Telling the model the accent does not help}
+\label{sec:prompts}
+If accent information is useful, perhaps the model should be given it rather than stripped of it. We trained ERM with Whisper's previous-text prompt set to ``Speaker's first language: $\langle$L1$\rangle$.'', with the prompt masked from the loss (per clip: true accent 60\%, a generic prompt 20\%, no prompt 20\%). At test time, the true accent and a wrong accent gave the same WER: $+0.05$ [$-0.14$, $+0.22$] on the held-out accent and $+0.05$ on unseen speakers. The model ignores the label's content. Accent is already recoverable from the audio (probe 66\%), so a decoder-side label adds nothing. Conditioning the \emph{encoder}, as in geolocation-aware language identification~\cite{wang2025geolid}, remains untested.
+
+\section{What helps instead}
+\begin{table}[t]
+\centering
+\caption{Fine-tuning recipe (Whisper-base, 3 seeds $\times$ 3 folds; WER \%). Spont.: unscripted L2 speech. Native: LibriSpeech test-clean (500 utterances).}
+\label{tab:recipe}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Recipe & Held-out & Gap & Spont. & Native & $\Delta$ held-out \\
+\midrule
+Zero-shot & 20.96 & 24.16 & 13.04 & 4.96 & -- \\
+Full, lr $10^{-5}$ & 18.98 & 19.58 & 16.34 & 6.56 & -- \\
+Full, lr $3{\cdot}10^{-6}$ & \textbf{17.44} & 20.70 & 14.30 & 5.32 & $-1.56$ (12/0) \\
+Encoder only & 18.28 & \textbf{19.36} & 14.50 & 5.60 & $-0.72$ (9/3) \\
+Encoder, lr $3{\cdot}10^{-6}$ & 18.06 & 21.06 & \textbf{14.07} & \textbf{5.11} & $-0.94$ (10/2) \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize{Zero-shot row: seed-0 split. $\Delta$ held-out: paired vs.\ full lr $10^{-5}$, seeds pooled; all three 95\% CIs exclude 0.}
+\end{table}
+
+\textbf{Gentler fine-tuning.} Fine-tuning on accented read speech also has a cost elsewhere. With the standard recipe, WER on spontaneous L2 speech rises from 13.0\% to 16.3\%, and on native English from 4.96\% to 6.56\% (Table~\ref{tab:recipe}). Gentler updates beat the standard recipe on accented speech \emph{and} lose less elsewhere, in all 9 fold$\times$seed cells for spontaneous and native speech. Fine-tuning only the encoder is the best balance. It improves the held-out accent by 0.7 points, keeps the gap, and halves the cost to native and spontaneous speech. Decoder-only fine-tuning was worse than the standard recipe ($+1.2$ points on unseen speakers, seed 0), as was LoRA~\cite{hu2022lora} at a high learning rate. This is consistent with the representation results above: the useful adaptation is in how the model hears, not in its language model.
+
+\textbf{Same-accent speakers for the worst-served accent.} Training on six speakers spread over 2, 3 or 5 accents, with data and steps held fixed and 3 random accent subsets each, gave a small benefit from breadth. Five accents beat two by 0.33 [0.16, 0.50] points on unseen speakers. The worst-served accent (Vietnamese) depended on having its own speakers in training: WER on an unseen Vietnamese speaker fell from 33.9\% to 31.0\%, 28.4\% and 27.8\% with 0, 1, 2 and 3 Vietnamese training speakers, whatever the total number of speakers.
+
+\section{Discussion and limitations}
+Our results argue against treating accent as a pure nuisance variable in fine-tuned ASR. In Whisper, the information that a probe reads as ``accent'' overlaps with what the encoder uses to map accented acoustics to words. Removing it costs accuracy for everyone, and makes the model ``fairer'' only by levelling down. We cannot rule out that some invariance objective, applied at a different layer or more weakly, would avoid this. But across three mechanisms (adversarial, cosine and contrastive) and the whole range of strengths we tried, we found none. In practice, the effective levers were exposure (training on accented speech), restraint (encoder-only or low-learning-rate updates), and targeted data (speakers of the worst-served accents).
+
+\textbf{Limitations.} L2-ARCTIC is read speech from 24 speakers, so per-accent results rest on few speakers, although every comparison is paired by speaker. We test Whisper-base (3 seeds) and Whisper-small (2 seeds for ERM vs.\ accent-hard, 1 for the other methods), but not larger models. The spontaneous and native test sets are small and out of domain. Extending this to dialects of other languages, and to encoder-side accent conditioning, is natural future work.
+
+\section{Conclusion}
+Across 3 seeds, 5 held-out accents and 2 model sizes, making Whisper's encoder accent-invariant made recognition worse, in proportion to how much accent information was removed. Pair-consistency losses either fail to touch accent or, when forced to, inherit the same cost. Fairer accented ASR came from exposure, gentle encoder adaptation and targeted data, not from making the model ignore accent.
+
+\small
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+\end{document}

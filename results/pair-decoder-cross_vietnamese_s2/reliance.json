@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-decoder-cross_vietnamese_s2",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.171558012739374,
+      "acc": 0.9653814602132896
+    },
+    "shuffled": {
+      "ce": 5.463209870411197,
+      "acc": 0.2666119770303528
+    },
+    "silence": {
+      "ce": 4.419910959771072,
+      "acc": 0.2859721082854799
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.43726006197581924,
+      "acc": 0.8979859177992467
+    },
+    "shuffled": {
+      "ce": 5.650638203662293,
+      "acc": 0.24660225970198132
+    },
+    "silence": {
+      "ce": 4.6927536008243615,
+      "acc": 0.25888324873096447
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.291651857671823,
+    "test_sentences": 5.213378141686474
+  },
+  "memorization": 0.027088859554515454
+}

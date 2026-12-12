@@ -1,0 +1,37 @@
+{
+  "run": "/runs/erm-prompts_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.20525680017712022,
+      "acc": 0.9623839765510503
+    },
+    "shuffled": {
+      "ce": 5.207979466584738,
+      "acc": 0.24035173424523693
+    },
+    "silence": {
+      "ce": 4.486383723544873,
+      "acc": 0.28350431525810127
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4438580131046253,
+      "acc": 0.8953429297205758
+    },
+    "shuffled": {
+      "ce": 5.601413080149238,
+      "acc": 0.222692633361558
+    },
+    "silence": {
+      "ce": 4.862146605928503,
+      "acc": 0.2743437764606266
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.002722666407617,
+    "test_sentences": 5.157555067044613
+  },
+  "memorization": 0.009160538797474693
+}

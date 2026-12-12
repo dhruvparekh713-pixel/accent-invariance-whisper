@@ -1,0 +1,225 @@
+{
+  "sets": {
+    "test_seen_spk": {
+      "wer": 0.19196615370310102,
+      "ci95": [
+        0.16245363849174901,
+        0.22258842395924364
+      ],
+      "n_utts": 2513,
+      "n_speakers": 15
+    },
+    "test_unseen_spk": {
+      "wer": 0.19285714285714287,
+      "ci95": [
+        0.15315934065934067,
+        0.24065934065934066
+      ],
+      "n_utts": 850,
+      "n_speakers": 5
+    },
+    "test_unseen_acc": {
+      "wer": 0.1510989010989011,
+      "ci95": [
+        0.13694868714604427,
+        0.17728912557979729
+      ],
+      "n_utts": 680,
+      "n_speakers": 4
+    },
+    "librispeech": {
+      "wer": 0.11799379524301964,
+      "ci95": [
+        0.09614763399115855,
+        0.14506091582581618
+      ],
+      "n_utts": 500,
+      "n_speakers": 40
+    },
+    "suitcase": {
+      "wer": 0.2548821548821549,
+      "ci95": [
+        0.1790672399161072,
+        0.33679829769813946
+      ],
+      "n_utts": 115,
+      "n_speakers": 22
+    }
+  },
+  "unseen_speakers": {
+    "per_accent": {
+      "arabic": {
+        "wer": 0.1614010989010989,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "speakers": [
+          "ZHAA"
+        ],
+        "held_out_accent": false
+      },
+      "mandarin": {
+        "wer": 0.21016483516483517,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "speakers": [
+          "TXHC"
+        ],
+        "held_out_accent": false
+      },
+      "hindi": {
+        "wer": 0.1510989010989011,
+        "ci95": [
+          0.13694868714604427,
+          0.17728912557979729
+        ],
+        "speakers": [
+          "ASI",
+          "RRBI",
+          "SVBI",
+          "TNI"
+        ],
+        "held_out_accent": true
+      },
+      "korean": {
+        "wer": 0.13598901098901098,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "speakers": [
+          "YDCK"
+        ],
+        "held_out_accent": false
+      },
+      "spanish": {
+        "wer": 0.17101648351648352,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "speakers": [
+          "NJS"
+        ],
+        "held_out_accent": false
+      },
+      "vietnamese": {
+        "wer": 0.2857142857142857,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "speakers": [
+          "TLV"
+        ],
+        "held_out_accent": false
+      }
+    },
+    "per_speaker": {
+      "ASI": 0.13804945054945056,
+      "NJS": 0.17101648351648352,
+      "RRBI": 0.13589567604667124,
+      "SVBI": 0.1401098901098901,
+      "TLV": 0.2857142857142857,
+      "TNI": 0.19037800687285222,
+      "TXHC": 0.21016483516483517,
+      "YDCK": 0.13598901098901098,
+      "ZHAA": 0.1614010989010989
+    },
+    "average_wer": 0.1742979242979243,
+    "worst_group": "vietnamese",
+    "worst_group_wer": 0.2857142857142857,
+    "wer_gap": 0.14972527472527472
+  },
+  "held_out_accent_wer": 0.1510989010989011,
+  "suitcase": {
+    "per_accent": {
+      "arabic": 0.176,
+      "mandarin": 0.3403846153846154,
+      "hindi": 0.1033434650455927,
+      "korean": 0.33144796380090497,
+      "spanish": 0.19193857965451055,
+      "vietnamese": 0.25513196480938416
+    },
+    "seen_speakers": 0.23454038997214485,
+    "unseen_speakers": 0.28595744680851065
+  },
+  "best_dev_wer": 0.19453233767877484,
+  "train_speakers": [
+    "ABA",
+    "SKA",
+    "YBAA",
+    "BWC",
+    "LXC",
+    "NCC",
+    "HJK",
+    "HKK",
+    "YKWK",
+    "EBVS",
+    "ERMS",
+    "MBMPS",
+    "HQTV",
+    "PNV",
+    "THV"
+  ],
+  "config": {
+    "data": "/data/l2arctic16k",
+    "out": "/runs/lora-lr1e-3_hindi_s0",
+    "cache_dir": null,
+    "test_accent": "hindi",
+    "model": "openai/whisper-base",
+    "objective": "erm",
+    "placement": "enc_final",
+    "distance": "infonce",
+    "lam": 0.1,
+    "temperature": 0.1,
+    "dro_step_size": 0.01,
+    "adv_weight": 0.1,
+    "mode": "cross",
+    "epochs": 1,
+    "pairs_per_batch": 8,
+    "pairs_per_epoch": null,
+    "grad_accum": 1,
+    "lr": 0.001,
+    "head_lr": 0.001,
+    "warmup_frac": 0.1,
+    "n_train_accents": null,
+    "n_train_speakers": null,
+    "subset_seed": 0,
+    "native_data": null,
+    "suitcase": true,
+    "librispeech": "/runs/librispeech/test-clean",
+    "train_scope": "lora",
+    "lora_rank": 32,
+    "train_prompts": "none",
+    "eval_prompts": "none",
+    "init_from": null,
+    "eval_batch_size": 32,
+    "num_workers": 3,
+    "save_every": 500,
+    "force": false,
+    "max_steps": null,
+    "max_eval_utts": null,
+    "seed": 0,
+    "crash_at_step": null,
+    "model_config": {
+      "model_name": "openai/whisper-base",
+      "objective": "erm",
+      "placement": "enc_final",
+      "distance": "infonce",
+      "lam": 0.1,
+      "temperature": 0.1,
+      "decoder_layer": -1,
+      "num_groups": 6,
+      "dro_step_size": 0.01,
+      "adv_weight": 0.1,
+      "adv_hidden": 256,
+      "train_scope": "lora",
+      "lora_rank": 32,
+      "lora_alpha": 64.0
+    }
+  }
+}

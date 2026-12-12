@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cross_vietnamese_s2",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.17126674824214744,
+      "acc": 0.9662018047579983
+    },
+    "shuffled": {
+      "ce": 5.21873578016048,
+      "acc": 0.26103363412633307
+    },
+    "silence": {
+      "ce": 4.478691810814448,
+      "acc": 0.2844954881050041
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4380347609656599,
+      "acc": 0.898804650401179
+    },
+    "shuffled": {
+      "ce": 5.440567768672221,
+      "acc": 0.24054363844768298
+    },
+    "silence": {
+      "ce": 4.768339430385981,
+      "acc": 0.26248567217946617
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.047469031918332,
+    "test_sentences": 5.00253300770656
+  },
+  "memorization": 0.022009815925537912
+}

@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-decoder-same_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.1941716874816328,
+      "acc": 0.9620582966943495
+    },
+    "shuffled": {
+      "ce": 5.400851931911283,
+      "acc": 0.2623351245725452
+    },
+    "silence": {
+      "ce": 4.453097647980785,
+      "acc": 0.28594691418335777
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4470473048042989,
+      "acc": 0.8922946655376799
+    },
+    "shuffled": {
+      "ce": 5.748653402175064,
+      "acc": 0.25469940728196444
+    },
+    "silence": {
+      "ce": 4.816002766789268,
+      "acc": 0.27620660457239626
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.20668024442965,
+    "test_sentences": 5.301606097370765
+  },
+  "memorization": 0.009740309610961506
+}

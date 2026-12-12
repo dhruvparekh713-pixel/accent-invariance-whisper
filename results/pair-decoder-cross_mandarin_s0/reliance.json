@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-decoder-cross_mandarin_s0",
+  "test_accent": "mandarin",
+  "train_sentences": {
+    "real": {
+      "ce": 0.21921417949470562,
+      "acc": 0.9550362610797744
+    },
+    "shuffled": {
+      "ce": 5.449725386060888,
+      "acc": 0.2580177276390008
+    },
+    "silence": {
+      "ce": 4.428580309478243,
+      "acc": 0.2905721192586624
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4711575714321865,
+      "acc": 0.8854114083796063
+    },
+    "shuffled": {
+      "ce": 5.802497053716031,
+      "acc": 0.2470132929496887
+    },
+    "silence": {
+      "ce": 4.80530997027096,
+      "acc": 0.27595490493016994
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.230511206566183,
+    "test_sentences": 5.331339482283845
+  },
+  "memorization": 0.014617214328492445
+}

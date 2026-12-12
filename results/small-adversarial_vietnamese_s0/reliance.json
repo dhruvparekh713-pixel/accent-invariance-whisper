@@ -1,0 +1,37 @@
+{
+  "run": "/runs/small-adversarial_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.13778406368989235,
+      "acc": 0.9780166096726918
+    },
+    "shuffled": {
+      "ce": 5.093623556544893,
+      "acc": 0.2908321120338707
+    },
+    "silence": {
+      "ce": 4.274694241795666,
+      "acc": 0.307930304510666
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.40939410126481796,
+      "acc": 0.9078746824724809
+    },
+    "shuffled": {
+      "ce": 5.628839312883679,
+      "acc": 0.25961049957662996
+    },
+    "silence": {
+      "ce": 4.796060095390559,
+      "acc": 0.27976291278577475
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.9558394928550005,
+    "test_sentences": 5.219445211618861
+  },
+  "memorization": 0.028167391724891244
+}

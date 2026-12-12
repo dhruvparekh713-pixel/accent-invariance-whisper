@@ -1,0 +1,37 @@
+{
+  "run": "/runs/sweep1-pair-enc_mid-lam1.0_korean_s0",
+  "test_accent": "korean",
+  "train_sentences": {
+    "real": {
+      "ce": 0.3073634200932203,
+      "acc": 0.934810533076429
+    },
+    "shuffled": {
+      "ce": 5.041432855369651,
+      "acc": 0.273121387283237
+    },
+    "silence": {
+      "ce": 4.417675167762399,
+      "acc": 0.2976878612716763
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.6036439037083181,
+      "acc": 0.8516345347862532
+    },
+    "shuffled": {
+      "ce": 5.462076324948921,
+      "acc": 0.24694048616932104
+    },
+    "silence": {
+      "ce": 4.837080868051918,
+      "acc": 0.27694886839899413
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.734069435276431,
+    "test_sentences": 4.858432421240603
+  },
+  "memorization": 0.02073899287268216
+}

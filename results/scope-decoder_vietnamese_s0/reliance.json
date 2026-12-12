@@ -1,0 +1,37 @@
+{
+  "run": "/runs/scope-decoder_vietnamese_s0",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.2439784236498598,
+      "acc": 0.9482169027845627
+    },
+    "shuffled": {
+      "ce": 5.094206039262233,
+      "acc": 0.26591760299625467
+    },
+    "silence": {
+      "ce": 4.383396274782202,
+      "acc": 0.2849698746132552
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.48096896824848845,
+      "acc": 0.8856900931414056
+    },
+    "shuffled": {
+      "ce": 5.538522496493967,
+      "acc": 0.2419983065198984
+    },
+    "silence": {
+      "ce": 4.816449806672047,
+      "acc": 0.2740050804403048
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.850227615612374,
+    "test_sentences": 5.057553528245479
+  },
+  "memorization": 0.010964794172950376
+}

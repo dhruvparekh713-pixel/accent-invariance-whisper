@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cross_spanish_s2",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.18269068663667087,
+      "acc": 0.9633102994406054
+    },
+    "shuffled": {
+      "ce": 5.129239382654399,
+      "acc": 0.2652188219809148
+    },
+    "silence": {
+      "ce": 4.44920625777651,
+      "acc": 0.288746298124383
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.48281262856850354,
+      "acc": 0.8870019595035924
+    },
+    "shuffled": {
+      "ce": 5.436167591775188,
+      "acc": 0.24069235793598956
+    },
+    "silence": {
+      "ce": 4.782366592536792,
+      "acc": 0.25947093403004573
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.946548696017728,
+    "test_sentences": 4.953354963206684
+  },
+  "memorization": 0.029275364094337286
+}

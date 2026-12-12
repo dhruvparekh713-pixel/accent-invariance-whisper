@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-decoder-cross_spanish_s1",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.15460800475183628,
+      "acc": 0.9675745784695201
+    },
+    "shuffled": {
+      "ce": 5.413705056434166,
+      "acc": 0.2726977950713359
+    },
+    "silence": {
+      "ce": 4.394307612754337,
+      "acc": 0.29442282749675747
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5275136495835626,
+      "acc": 0.8776772965254641
+    },
+    "shuffled": {
+      "ce": 5.920260565405362,
+      "acc": 0.24036173250832937
+    },
+    "silence": {
+      "ce": 4.965749758454556,
+      "acc": 0.26051086784071076
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.25909705168233,
+    "test_sentences": 5.3927469158217995
+  },
+  "memorization": 0.03391195965604671
+}

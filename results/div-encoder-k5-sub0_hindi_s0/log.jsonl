@@ -1,0 +1,8 @@
+{"epoch": 0, "step": 1, "ce": 0.5948, "loss": 0.5948}
+{"epoch": 0, "step": 50, "ce": 0.4736, "loss": 0.4736}
+{"epoch": 0, "step": 100, "ce": 0.4111, "loss": 0.4111}
+{"epoch": 0, "step": 150, "ce": 0.361, "loss": 0.361}
+{"epoch": 0, "step": 200, "ce": 0.35, "loss": 0.35}
+{"epoch": 0, "step": 250, "ce": 0.3367, "loss": 0.3367}
+{"epoch": 0, "step": 300, "ce": 0.326, "loss": 0.326}
+{"epoch": 0, "dev_wer": 0.1535334584115072}

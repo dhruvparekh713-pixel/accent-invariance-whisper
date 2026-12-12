@@ -1,0 +1,81 @@
+% Paste-ready causal framing for paper.tex. Not a standalone document.
+% Each block says where it goes. BibTeX entries are at the bottom (copy into refs.bib).
+
+% ---------------------------------------------------------------------------
+% 1. ABSTRACT: replace the first sentence.
+% ---------------------------------------------------------------------------
+A counterfactual view of fair speech recognition says that a transcript should not change had the same words been spoken in a different accent. A common way to pursue this is to make the acoustic representation \emph{accent-invariant}, using adversarial training against accent labels or consistency losses between speakers reading the same text.
+
+% ---------------------------------------------------------------------------
+% 2. INTRODUCTION: insert after the first paragraph.
+% ---------------------------------------------------------------------------
+This intuition is counterfactual: had the same sentence been spoken in another accent, the transcript should be the same~\cite{kusner2017counterfactual,veitch2021counterfactual}. It can be enforced at two different places. \emph{Output invariance} asks that the transcript not change with accent. \emph{Representation invariance} asks that the model's internal representation not change either. The second is a stronger condition, and is not needed for the first. We test what enforcing it costs.
+
+% ---------------------------------------------------------------------------
+% 3. RELATED WORK: add this paragraph.
+% ---------------------------------------------------------------------------
+\textbf{Counterfactual and causal views.} Counterfactual fairness requires a prediction to be unchanged had a protected attribute been different~\cite{kusner2017counterfactual}, and counterfactual invariance extends the idea to irrelevant parts of the input~\cite{veitch2021counterfactual}. Sar{\i} et al.~\cite{sari2021counterfactual} train CTC-based ASR to be counterfactually fair with respect to demographic attributes, and report lower error and smaller group gaps. We differ in attribute (non-native accent), in using real recordings of the same sentence by different speakers, and in constraining the encoder representation of a large pretrained model; we find the opposite effect. With paired views, content shared across views can be separated from style under suitable assumptions~\cite{vonkugelgen2021selfsupervised}. Kong et al.~\cite{kong2022partial} argue that domain-varying factors may themselves be predictive, and should be aligned across domains rather than discarded.
+
+% ---------------------------------------------------------------------------
+% 4. SETUP: new paragraph at the start of the section.
+% ---------------------------------------------------------------------------
+\textbf{Causal view.} Let $W$ be the words, $A$ the accent, $S$ the remaining speaker characteristics, and $X$ the audio. We assume
+\begin{equation}
+W \rightarrow X \leftarrow (A, S), \qquad X \rightarrow Z \rightarrow \hat{Y},
+\label{eq:scm}
+\end{equation}
+where $Z$ is the encoder representation and $\hat{Y}$ the transcript. Because all speakers read the same prompts, $W$ and $A$ are close to independent by design. The fairness goal is output invariance: for a fixed sentence, $\hat{Y}$ should not depend on $A$. Cross-entropy on both clips of a pair already encourages this, since both have the same target. The adversarial and pair losses ask for more: that $Z$ itself carry no accent information.
+
+This extra constraint can be harmful. $X$ is a common effect of $W$ and $A$, so although $W$ and $A$ are independent, they become dependent once $X$ is observed: in general $p(w \mid x, a) \neq p(w \mid x)$. Intuitively, a vowel between those of \emph{ship} and \emph{sheep} may point to different words in different accents. Accent does not determine the words, but it can help decode them.
+
+% ---------------------------------------------------------------------------
+% 5. DISCUSSION: insert after the first paragraph.
+% ---------------------------------------------------------------------------
+\textbf{Causal interpretation.} Our results are consistent with the structure in Eq.~\eqref{eq:scm}: accent helps the model interpret the audio, so erasing it from $Z$ makes the words harder to recover. They do not argue against counterfactual fairness of the \emph{output}, which remains the goal. They argue against pursuing it by erasing accent from the \emph{representation}. An alternative is to keep accent information and align it across accents~\cite{kong2022partial}, which we leave to future work.
+
+% ---------------------------------------------------------------------------
+% 6. LIMITATIONS: add these sentences.
+% ---------------------------------------------------------------------------
+Our pairs are only approximate counterfactuals: the two recordings differ in speaker as well as accent, so the effects of $A$ and $S$ are not separated. Because runs share data, splits and batches within a fold and seed, differences from ERM can be attributed to the training objective. That they act \emph{through} the loss of accent information is an interpretation supported by the probe, not an identified causal effect, since an objective may also damage other information.
+
+% ---------------------------------------------------------------------------
+% BibTeX: copy into refs.bib (remove the leading "% ").
+% ---------------------------------------------------------------------------
+% @inproceedings{kusner2017counterfactual,
+%   title     = {Counterfactual Fairness},
+%   author    = {Kusner, Matt and Loftus, Joshua and Russell, Chris and Silva, Ricardo},
+%   booktitle = {Advances in Neural Information Processing Systems},
+%   pages     = {4066--4076},
+%   year      = {2017}
+% }
+% @inproceedings{veitch2021counterfactual,
+%   title     = {Counterfactual Invariance to Spurious Correlations: Why and How to Pass Stress Tests},
+%   author    = {Veitch, Victor and D'Amour, Alexander and Yadlowsky, Steve and Eisenstein, Jacob},
+%   booktitle = {Advances in Neural Information Processing Systems},
+%   year      = {2021}
+% }
+% @article{sari2021counterfactual,
+%   title   = {Counterfactually Fair Automatic Speech Recognition},
+%   author  = {Sar{\i}, Leda and Hasegawa-Johnson, Mark and Yoo, Chang D.},
+%   journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+%   volume  = {29},
+%   pages   = {3515--3525},
+%   year    = {2021}
+% }
+% @inproceedings{vonkugelgen2021selfsupervised,
+%   title     = {Self-Supervised Learning with Data Augmentations Provably Isolates Content from Style},
+%   author    = {von K{\"u}gelgen, Julius and Sharma, Yash and Gresele, Luigi and Brendel, Wieland and Sch{\"o}lkopf, Bernhard and Besserve, Michel and Locatello, Francesco},
+%   booktitle = {Advances in Neural Information Processing Systems},
+%   volume    = {34},
+%   pages     = {16451--16467},
+%   year      = {2021}
+% }
+% @inproceedings{kong2022partial,
+%   title     = {Partial Identifiability for Domain Adaptation},
+%   author    = {Kong, Lingjing and Xie, Shaoan and Yao, Weiran and Zheng, Yujia and Chen, Guangyi and Stojanov, Petar and Akinwande, Victor and Zhang, Kun},
+%   booktitle = {Proc. ICML},
+%   series    = {PMLR},
+%   volume    = {162},
+%   pages     = {11455--11472},
+%   year      = {2022}
+% }

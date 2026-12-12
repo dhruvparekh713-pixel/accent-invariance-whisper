@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-hard-lam1_mandarin_s0",
+  "test_accent": "mandarin",
+  "train_sentences": {
+    "real": {
+      "ce": 0.26559486051032277,
+      "acc": 0.9464947622884771
+    },
+    "shuffled": {
+      "ce": 5.105008817391469,
+      "acc": 0.26414182111200646
+    },
+    "silence": {
+      "ce": 4.448747643187198,
+      "acc": 0.29121676067687347
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5346277600563918,
+      "acc": 0.8682483594144371
+    },
+    "shuffled": {
+      "ce": 5.515198955507004,
+      "acc": 0.23355207807504627
+    },
+    "silence": {
+      "ce": 4.847358273553183,
+      "acc": 0.2744405182567727
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.839413956881146,
+    "test_sentences": 4.980571195450612
+  },
+  "memorization": 0.016776242420100784
+}

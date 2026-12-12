@@ -1,0 +1,37 @@
+{
+  "run": "/runs/scope-encoder-lr3e-6_spanish_s0",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.49527478551933696,
+      "acc": 0.8784806051826815
+    },
+    "shuffled": {
+      "ce": 5.355623965752254,
+      "acc": 0.2340254305488492
+    },
+    "silence": {
+      "ce": 4.977499119003249,
+      "acc": 0.2496378561081603
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5264821505720244,
+      "acc": 0.8687108250042351
+    },
+    "shuffled": {
+      "ce": 5.37512817072622,
+      "acc": 0.2505505675080468
+    },
+    "silence": {
+      "ce": 5.020631516482615,
+      "acc": 0.25902083686261224
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.860349180232917,
+    "test_sentences": 4.848646020154195
+  },
+  "memorization": -0.00938298075445193
+}

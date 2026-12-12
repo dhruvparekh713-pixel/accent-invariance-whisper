@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cos-lam10_vietnamese_s2",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.17623074087967533,
+      "acc": 0.9657095980311731
+    },
+    "shuffled": {
+      "ce": 5.237759542113157,
+      "acc": 0.2595570139458573
+    },
+    "silence": {
+      "ce": 4.459875738630537,
+      "acc": 0.2851517637407711
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.44560718177207,
+      "acc": 0.8963484525953823
+    },
+    "shuffled": {
+      "ce": 5.458006413298776,
+      "acc": 0.23906991976420502
+    },
+    "silence": {
+      "ce": 4.750518204167605,
+      "acc": 0.2642868839037171
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.061528801233481,
+    "test_sentences": 5.012399231526706
+  },
+  "memorization": 0.02086487983705404
+}

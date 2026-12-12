@@ -1,0 +1,37 @@
+{
+  "run": "/runs/small-pair-enc_mid-cos-lam10_hindi_s0",
+  "test_accent": "hindi",
+  "train_sentences": {
+    "real": {
+      "ce": 0.13853436167983763,
+      "acc": 0.9771704180064309
+    },
+    "shuffled": {
+      "ce": 4.896732165959103,
+      "acc": 0.3090032154340836
+    },
+    "silence": {
+      "ce": 4.246204614179311,
+      "acc": 0.31430868167202575
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.41551241014615076,
+      "acc": 0.9003516998827668
+    },
+    "shuffled": {
+      "ce": 5.498955931860764,
+      "acc": 0.26695695863339475
+    },
+    "silence": {
+      "ce": 4.829101501168408,
+      "acc": 0.281862334617317
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.758197804279265,
+    "test_sentences": 5.083443521714614
+  },
+  "memorization": 0.032446347054708724
+}

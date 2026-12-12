@@ -1,0 +1,18 @@
+{"epoch": 0, "step": 1, "ce": 0.4149, "loss": 0.4149}
+{"epoch": 0, "step": 50, "ce": 0.4497, "loss": 0.4497}
+{"epoch": 0, "step": 100, "ce": 0.329, "loss": 0.329}
+{"epoch": 0, "step": 150, "ce": 0.2685, "loss": 0.2685}
+{"epoch": 0, "step": 200, "ce": 0.2511, "loss": 0.2511}
+{"epoch": 0, "step": 250, "ce": 0.1925, "loss": 0.1925}
+{"epoch": 0, "step": 300, "ce": 0.1842, "loss": 0.1842}
+{"epoch": 0, "step": 350, "ce": 0.1484, "loss": 0.1484}
+{"epoch": 0, "step": 400, "ce": 0.153, "loss": 0.153}
+{"epoch": 0, "step": 450, "ce": 0.1309, "loss": 0.1309}
+{"epoch": 0, "step": 500, "ce": 0.1168, "loss": 0.1168}
+{"epoch": 0, "step": 550, "ce": 0.1166, "loss": 0.1166}
+{"epoch": 0, "step": 600, "ce": 0.1071, "loss": 0.1071}
+{"epoch": 0, "step": 650, "ce": 0.0991, "loss": 0.0991}
+{"epoch": 0, "step": 700, "ce": 0.0854, "loss": 0.0854}
+{"epoch": 0, "step": 750, "ce": 0.1051, "loss": 0.1051}
+{"epoch": 0, "step": 800, "ce": 0.0932, "loss": 0.0932}
+{"epoch": 0, "dev_wer": 0.14339956967472473}

@@ -1,0 +1,37 @@
+{
+  "run": "/runs/group_dro_vietnamese_s1",
+  "test_accent": "vietnamese",
+  "train_sentences": {
+    "real": {
+      "ce": 0.15900636104158916,
+      "acc": 0.9659220609815751
+    },
+    "shuffled": {
+      "ce": 5.182558928930836,
+      "acc": 0.2651231045165498
+    },
+    "silence": {
+      "ce": 4.5030784886831485,
+      "acc": 0.2926789499429317
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5070688859185437,
+      "acc": 0.8822593476531424
+    },
+    "shuffled": {
+      "ce": 5.725067318329852,
+      "acc": 0.2375497215592681
+    },
+    "silence": {
+      "ce": 5.090165211534159,
+      "acc": 0.2583929992044551
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.023552567889246,
+    "test_sentences": 5.217998432411308
+  },
+  "memorization": 0.03428595073847662
+}

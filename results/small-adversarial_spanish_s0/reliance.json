@@ -1,0 +1,37 @@
+{
+  "run": "/runs/small-adversarial_spanish_s0",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.16074871306985009,
+      "acc": 0.9744084983099952
+    },
+    "shuffled": {
+      "ce": 4.938556036894666,
+      "acc": 0.3004989538065347
+    },
+    "silence": {
+      "ce": 4.292515795069311,
+      "acc": 0.30548849187188154
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.45618827105093546,
+      "acc": 0.8995426054548534
+    },
+    "shuffled": {
+      "ce": 5.474842534880304,
+      "acc": 0.2685075385397256
+    },
+    "silence": {
+      "ce": 4.8158003238223674,
+      "acc": 0.28748094189395224
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.777807323824816,
+    "test_sentences": 5.018654263829369
+  },
+  "memorization": 0.018007549977929305
+}

@@ -1,0 +1,37 @@
+{
+  "run": "/runs/sweep1-pair-decoder-lam0.1_korean_s0",
+  "test_accent": "korean",
+  "train_sentences": {
+    "real": {
+      "ce": 0.22016771802859347,
+      "acc": 0.9566473988439307
+    },
+    "shuffled": {
+      "ce": 5.335549062387103,
+      "acc": 0.2642903018625562
+    },
+    "silence": {
+      "ce": 4.389115604897991,
+      "acc": 0.29271034039820165
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.4943305719828066,
+      "acc": 0.8761106454316848
+    },
+    "shuffled": {
+      "ce": 5.722434599781276,
+      "acc": 0.2471081307627829
+    },
+    "silence": {
+      "ce": 4.7905110336009535,
+      "acc": 0.2740989103101425
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 5.115381344358509,
+    "test_sentences": 5.228104027798469
+  },
+  "memorization": 0.018611430088059155
+}

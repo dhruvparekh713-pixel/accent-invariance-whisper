@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-cos-lam10_spanish_s0",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.21663438780726432,
+      "acc": 0.9579913085465959
+    },
+    "shuffled": {
+      "ce": 5.207654804725223,
+      "acc": 0.259616932238854
+    },
+    "silence": {
+      "ce": 4.493127498384184,
+      "acc": 0.27973603734105906
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.49499708172751145,
+      "acc": 0.8837879044553617
+    },
+    "shuffled": {
+      "ce": 5.57714432230566,
+      "acc": 0.25359986447569033
+    },
+    "silence": {
+      "ce": 4.87566351821902,
+      "acc": 0.2773166186684737
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.991020416917959,
+    "test_sentences": 5.0821472405781485
+  },
+  "memorization": 0.002419418672585383
+}

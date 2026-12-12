@@ -1,0 +1,37 @@
+{
+  "run": "/runs/pair-enc_mid-hard-lam1_spanish_s2",
+  "test_accent": "spanish",
+  "train_sentences": {
+    "real": {
+      "ce": 0.22598518027644207,
+      "acc": 0.9573872984534386
+    },
+    "shuffled": {
+      "ce": 5.071119975635746,
+      "acc": 0.27163540638367883
+    },
+    "silence": {
+      "ce": 4.416824004413972,
+      "acc": 0.29006252056597565
+    }
+  },
+  "test_sentences": {
+    "real": {
+      "ce": 0.5353710964409687,
+      "acc": 0.8749183540169824
+    },
+    "shuffled": {
+      "ce": 5.3890139668848995,
+      "acc": 0.24755062050947094
+    },
+    "silence": {
+      "ce": 4.752361594112304,
+      "acc": 0.263879817112998
+    }
+  },
+  "audio_reliance": {
+    "train_sentences": 4.845134795359304,
+    "test_sentences": 4.853642870443931
+  },
+  "memorization": 0.02618270345297763
+}
